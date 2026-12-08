@@ -163,3 +163,22 @@ en bien reste permis : « Qu'est-ce que tu préfères sur ton corps ? ».
 ## 10. Longueur
 
 Plafonds, relance comprise : Je n'ai jamais 12 mots, Vérité 16, Action 16, Sans tact 20, C'est un 10 14.
+
+## 12. Tu préfères
+
+Toute la table répond à la même carte : le joueur indiqué lit les deux choix, chacun montre le sien avec ses
+doigts, et le camp le moins nombreux boit. Une carte marche quand la table se coupe en deux.
+
+- **Un vrai dilemme** : les deux choix se valent, et on hésite vraiment. Un choix que tout le monde prend (« un week-end
+  à Rome ou une semaine de grippe ») ne coupe rien.
+- **Du concret et du vécu** : le téléphone, l'ex, la famille, les potes, la soirée, le couple, le lit. Pas de fantaisie
+  sans conséquence (super-pouvoir, bras en spaghetti) : on doit pouvoir s'imaginer y être demain.
+- **Deux choix de même forme** : même construction, même longueur, chacun en 12 mots au plus. « lire les derniers
+  messages de ton ex » se met en face de « que ton ex lise les tiens », pas d'un paragraphe.
+- **Ni piège ni punition** : un choix ne se lit pas comme un cadeau face à une corvée.
+- **Le format dit déjà « Tu préfères »** : la carte ne porte que les deux choix, sans « plutôt », sans mise en contexte.
+- **Personne n'est nommé** : toute la table répond, donc ni `{target}` ni accord en `{p:…}`. Une tournure qui marche
+  pour tout le monde : « être en couple avec quelqu'un qui… » plutôt qu'un accord.
+- Le reste de la charte vaut : franc sans euphémisme en Hot, aucun mot écrit, aucune métaphore, aucun thème au-delà de
+  15 % d'un lot.
+

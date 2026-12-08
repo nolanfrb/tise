@@ -269,3 +269,27 @@ d'écran, c'est son ex »). Jamais de barre oblique (« il/elle »), jamais de �
 10. Absurde : à saupoudrer, ça fait rire mais débattre peu.
 
 En Hot : intimité, sexe, préférences, ex, jalousie, applis — suggestif, jamais graphique, jamais le corps.
+
+## Tu préfères
+
+Toute la table répond à la même carte. Le joueur indiqué lit les deux choix à voix haute ; à trois, chacun montre un
+doigt pour le premier ou deux pour le second. Le camp le moins nombreux boit les tises de la carte ; en cas d'égalité,
+tout le monde boit.
+
+```json
+{"kind": "rather", "level": "soft", "sips": 2, "player": "any", "target": "none",
+ "text": "lire les derniers messages de ton ex", "other": "que ton ex lise les tiens"}
+```
+
+| Champ | Valeurs |
+|---|---|
+| `kind` | `rather` |
+| `level` | `soft` ou `hot` |
+| `sips` | 1 à 3 en Soft, 2 à 4 en Hot : ce que boit le camp le moins nombreux |
+| `player`, `target` | toujours `any` et `none` : personne n'est nommé |
+| `text` | le premier choix, sans « Tu préfères » : l'app l'affiche au-dessus |
+| `other` | le second choix |
+
+Chaque choix commence par une minuscule, sans ponctuation finale, en 12 mots au plus, sans aucun jeton. Le ton et ce
+qui fait un bon dilemme sont dans la charte, section 12.
+

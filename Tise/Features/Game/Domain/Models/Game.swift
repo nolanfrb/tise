@@ -4,6 +4,7 @@ nonisolated enum Game: String, CaseIterable, Hashable, Sendable {
     case neverHaveIEver
     case blunt
     case ten
+    case wouldRather
 
     static let minimumPlayers = 2
 
@@ -14,6 +15,7 @@ nonisolated enum Game: String, CaseIterable, Hashable, Sendable {
         case .neverHaveIEver: [.statement]
         case .blunt: [.ask, .vote, .point]
         case .ten: [.ten]
+        case .wouldRather: [.rather]
         }
     }
 

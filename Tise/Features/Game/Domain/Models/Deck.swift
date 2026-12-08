@@ -7,6 +7,10 @@ nonisolated struct Draw: Hashable, Sendable {
     var text: RenderedPrompt {
         prompt.rendered(for: player, target: target)
     }
+
+    var alternative: RenderedPrompt? {
+        prompt.renderedAlternative(for: player, target: target)
+    }
 }
 
 /// The cards of one party, dealt at random without repeats, warming up from soft to hot when both are in play.

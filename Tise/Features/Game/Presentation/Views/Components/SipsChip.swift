@@ -22,6 +22,7 @@ struct SipsChip: View {
         case .vote: Text("Majorité : \(count) tises")
         case .point: Text("Le plus pointé : \(count) tises")
         case .ten: Text("Notes extrêmes : \(count) tises")
+        case .rather: Text("Minorité : \(count) tises")
         }
     }
 }

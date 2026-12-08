@@ -1,4 +1,4 @@
-/// The kind of card: a statement, a vote or a pointing for the whole table, or a truth, a dare or a blunt question for one player.
+/// The kind of card: a statement, a vote, a pointing or a dilemma for the whole table, or a truth, a dare or a blunt question for one player.
 nonisolated enum PromptKind: String, Hashable, Sendable {
     case statement
     case truth
@@ -7,12 +7,16 @@ nonisolated enum PromptKind: String, Hashable, Sendable {
     case vote
     case point
     case ten
+    case rather
 }
 
 /// One card of the bank, before player names and agreements are filled in.
 nonisolated struct Prompt: Identifiable, Hashable, Sendable {
     /// The words every statement card continues, in the language of the bank.
     static let statementLead = "Je n'ai jamais"
+
+    /// The words a « Tu préfères » card opens with, before its two choices.
+    static let ratherLead = "Tu préfères…"
 
     /// The words a « C'est un 10 mais » card continues, with its starting score.
     static func tenLead(score: Int) -> String {
@@ -28,6 +32,7 @@ nonisolated struct Prompt: Identifiable, Hashable, Sendable {
     let player: PlayerRule
     let target: TargetRule
     let template: String
+    let alternative: String?
 
     /// Whether this card can be dealt to `player` with `players` at the table.
     func isPlayable(by player: Player?, among players: [Player]) -> Bool {
@@ -37,13 +42,22 @@ nonisolated struct Prompt: Identifiable, Hashable, Sendable {
 
     /// The card's text with `{player}`, `{target}`, `{p:…|…}`, `{t:…|…}` and `{x:…|…}` resolved for these players.
     func rendered(for player: Player?, target: Player?) -> RenderedPrompt {
+        Self.render(template, player: player, target: target)
+    }
+
+    /// The second choice of a « Tu préfères » card, resolved like its text.
+    func renderedAlternative(for player: Player?, target: Player?) -> RenderedPrompt? {
+        alternative.map { Self.render($0, player: player, target: target) }
+    }
+
+    private static func render(_ template: String, player: Player?, target: Player?) -> RenderedPrompt {
         var segments: [RenderedPrompt.Segment] = []
         var rest = template[...]
         while let open = rest.firstIndex(of: "{"), let close = rest[open...].firstIndex(of: "}") {
             segments.append(.text(String(rest[..<open])))
-            let segment = Self.resolve(rest[rest.index(after: open)..<close], player: player, target: target)
+            let segment = resolve(rest[rest.index(after: open)..<close], player: player, target: target)
             if case .name(let name) = segment {
-                Self.elide(&segments, before: name)
+                elide(&segments, before: name)
             }
             segments.append(segment)
             rest = rest[rest.index(after: close)...]

@@ -7,6 +7,7 @@ extension Game {
         case .neverHaveIEver: "Je n'ai jamais"
         case .blunt: "Sans tact"
         case .ten: "C'est un 10 mais"
+        case .wouldRather: "Tu préfères"
         }
     }
 
@@ -16,6 +17,7 @@ extension Game {
         case .neverHaveIEver: "Je n'ai"
         case .blunt: "Sans"
         case .ten: "C'est un"
+        case .wouldRather: "Tu"
         }
     }
 
@@ -25,6 +27,7 @@ extension Game {
         case .neverHaveIEver: "JAMAIS"
         case .blunt: "TACT"
         case .ten: "10 MAIS"
+        case .wouldRather: "PRÉFÈRES"
         }
     }
 
@@ -38,6 +41,8 @@ extension Game {
             "Chacun son tour, une question franche sur la table : tu réponds en désignant quelqu'un, ou tu bois les tises pour te taire. Sur un vote, si la majorité lève la main, la personne visée boit. Sur « À trois, pointez », la personne la plus désignée boit. En Couple, si vous vous désignez chacun, vous buvez tous les deux. Une carte ne te plaît pas ? Glisse-la vers la gauche pour la passer. Une tise d'eau, ça compte aussi."
         case .ten:
             "Le joueur indiqué lit la carte à voix haute. À trois, chacun montre sa nouvelle note avec ses doigts, de 0 à 10. La note la plus haute et la plus basse boivent les tises de la carte et défendent leur chiffre. Tout le monde a mis la même note ? Tout le monde boit. Glissez une carte vers la gauche pour la passer. Une tise d'eau, ça compte aussi."
+        case .wouldRather:
+            "Le joueur indiqué lit les deux choix à voix haute. À trois, chacun montre le sien avec ses doigts : un doigt pour le premier, deux pour le second. Le camp le moins nombreux boit les tises de la carte et défend son choix. Égalité ? Tout le monde boit. Glissez une carte vers la gauche pour la passer. Une tise d'eau, ça compte aussi."
         }
     }
 
@@ -47,6 +52,7 @@ extension Game {
         case .neverHaveIEver: AppColors.never
         case .blunt: AppColors.blunt
         case .ten: AppColors.ten
+        case .wouldRather: AppColors.rather
         }
     }
 }
@@ -76,6 +82,8 @@ extension LevelChoice {
         case (.mixed, .blunt): "Un mélange de Soft et de Hard qui monte en intensité"
         case (.soft, .ten): "Goûts, manies et petits red flags, pour débattre entre potes"
         case (.hot, .ten): "Au lit, en date, en sexto, réservé aux 18 ans et plus"
+        case (.soft, .wouldRather): "Des dilemmes de tous les jours, pour départager la table"
+        case (.hot, .wouldRather): "Au lit, en couple, en date, réservé aux 18 ans et plus"
         case (.soft, _): "Fun et bon enfant, pour chauffer la table"
         case (.hot, _): "Pimenté et osé, réservé aux 18 ans et plus"
         case (.mixed, _): "Un mélange de Soft et de Hot qui monte en température"

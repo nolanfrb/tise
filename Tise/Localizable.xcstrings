@@ -193,6 +193,17 @@
         }
       }
     },
+    "Au lit, en couple, en date, réservé aux 18 ans et plus" : {
+      "comment" : "Description of the Hot level of « Would you rather ».",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In bed, in a couple, on a date, for 18 and over"
+          }
+        }
+      }
+    },
     "Au lit, en date, en sexto, réservé aux 18 ans et plus" : {
       "comment" : "Description of the Hot level of « They're a 10 but ».",
       "localizations" : {
@@ -288,6 +299,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Couple"
+          }
+        }
+      }
+    },
+    "Des dilemmes de tous les jours, pour départager la table" : {
+      "comment" : "Description of the Soft level of « Would you rather ».",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everyday dilemmas to split the table"
           }
         }
       }
@@ -476,6 +498,17 @@
         }
       }
     },
+    "Le joueur indiqué lit les deux choix à voix haute. À trois, chacun montre le sien avec ses doigts : un doigt pour le premier, deux pour le second. Le camp le moins nombreux boit les tises de la carte et défend son choix. Égalité ? Tout le monde boit. Glissez une carte vers la gauche pour la passer. Une tise d'eau, ça compte aussi." : {
+      "comment" : "Rules of the « Would you rather » game, shown from its level screen.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The player shown reads both choices out loud. On three, everyone shows theirs with their fingers: one finger for the first, two for the second. The smaller side drinks the card's sips and defends its choice. A tie? Everyone drinks. Swipe a card left to skip it. A sip of water counts too."
+          }
+        }
+      }
+    },
     "Le mode Couple se joue à %lld joueurs exactement" : {
       "comment" : "Hint above the launch button when Couple mode has more than two players.",
       "localizations" : {
@@ -621,6 +654,47 @@
         }
       }
     },
+    "Minorité : %lld tises" : {
+      "comment" : "Sips the smaller side drinks on a « Would you rather » card. « Tise » is the app's sip unit.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Minority: %lld sip"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Minority: %lld sips"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Minorité : %lld tise"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Minorité : %lld tises"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Notes extrêmes : %lld tises" : {
       "comment" : "Sips the highest and the lowest score drink on a « They're a 10 but » card. « Tise » is the app's sip unit.",
       "localizations" : {
@@ -658,6 +732,17 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "ou" : {
+      "comment" : "Word between the two choices of a « Would you rather » card.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "or"
           }
         }
       }
@@ -746,6 +831,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Friends"
+          }
+        }
+      }
+    },
+    "PRÉFÈRES" : {
+      "comment" : "Big colored word of the « Would you rather » tile, under its first line.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RATHER"
           }
         }
       }
@@ -974,6 +1070,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Everyone votes"
+          }
+        }
+      }
+    },
+    "Tu" : {
+      "comment" : "First line of the « Would you rather » tile on the home screen, above the big colored word.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Would you"
+          }
+        }
+      }
+    },
+    "Tu préfères" : {
+      "comment" : "Name of the « Would you rather » game, used as a screen title.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Would You Rather"
           }
         }
       }
