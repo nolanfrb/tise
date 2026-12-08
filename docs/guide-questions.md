@@ -290,6 +290,7 @@ tout le monde boit.
 | `text` | le premier choix, sans « Tu préfères » : l'app l'affiche au-dessus |
 | `other` | le second choix |
 
-Chaque choix commence par une minuscule, sans ponctuation finale, en 12 mots au plus, sans aucun jeton. Le ton et ce
+Chaque choix commence par une minuscule, sans ponctuation finale, en 10 mots au plus (16 pour les deux), sans aucun
+jeton. Le ton et ce
 qui fait un bon dilemme sont dans la charte, section 12.
 

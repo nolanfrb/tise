@@ -4,7 +4,8 @@ import re
 import sys
 import unicodedata
 
-LIMITS = {"statement": 12, "truth": 16, "dare": 16, "ask": 20, "vote": 20, "point": 20, "ten": 14, "rather": 12}
+LIMITS = {"statement": 12, "truth": 16, "dare": 16, "ask": 20, "vote": 20, "point": 20, "ten": 14, "rather": 10}
+RATHER_PAIR_LIMIT = 16
 SIPS = {"soft": range(1, 4), "hot": range(2, 6)}
 KINDS_BY_AUDIENCE = {"friends": {"statement", "truth", "dare", "ask", "vote", "point", "ten", "rather"}, "couple": {"ask", "point"}}
 TARGETS = {"none", "any", "opposite", "same", "male", "female"}
@@ -132,6 +133,9 @@ def rather_issues(card, text, target):
     count = len(other.split())
     if count > LIMITS["rather"] or count < 2:
         issues.append(f"second choix : {count} mots, plafond {LIMITS['rather']}")
+    pair = len(text.split()) + count
+    if pair > RATHER_PAIR_LIMIT:
+        issues.append(f"les deux choix font {pair} mots, plafond {RATHER_PAIR_LIMIT}")
     return issues
 
 
