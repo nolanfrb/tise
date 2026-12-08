@@ -24,10 +24,7 @@ nonisolated enum Game: String, CaseIterable, Hashable, Sendable {
 
     /// The audiences this game can be played with.
     var audiences: [Audience] {
-        switch self {
-        case .truthOrDare, .blunt: [.friends, .couple]
-        case .neverHaveIEver, .ten: [.friends]
-        }
+        [.truthOrDare, .blunt].contains(self) ? [.friends, .couple] : [.friends]
     }
 }
 
