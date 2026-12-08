@@ -163,3 +163,25 @@ en bien reste permis : « Qu'est-ce que tu préfères sur ton corps ? ».
 ## 10. Longueur
 
 Plafonds, relance comprise : Je n'ai jamais 12 mots, Vérité 16, Action 16, Sans tact 20, C'est un 10 14.
+
+## 11. Action ou Vérité en Couple
+
+Deux personnes qui sont ensemble jouent seules : chacune à son tour choisit Action ou Vérité, et `{target}` est
+toujours l'autre.
+
+- **Les Vérités parlent du couple et de chacun** : les débuts, ce qui a plu, la jalousie, les reproches, les ex, les
+  envies, le futur, la famille de l'autre. Une Vérité franche, pas une question piège qui ne peut finir qu'en dispute :
+  « Qu'est-ce que tu n'oses pas reprocher à {target} ? » se raconte, « Tu me trompes ? » se ferme.
+- **Les Actions restent des gestes réels**, faisables à deux sans matériel. Les trois familles de la section 5
+  valent, sauf le contact : entre deux personnes qui sont ensemble, le contact est la famille principale.
+  - En Soft : bisou, câlin au sens propre, massage des épaules, se tenir la main, danser un slow, s'asseoir sur ses
+    genoux.
+  - En Hot : embrasser dans le cou, enlever un vêtement de l'autre, caresser, chuchoter ce qu'on a envie de lui faire,
+    choisir une position, dire où on aime être touché.
+  - Le téléphone de l'autre expose sans tiers : montrer sa galerie à {target}, lui lire ses derniers messages avec un
+    pote, lui laisser choisir sa photo de profil.
+- **Jamais** : de matériel (bandeau, glaçon, chantilly, huile), d'impro ou de rituel inventé, de marque qui reste
+  (suçon), de photo ou de vidéo intime, de message à un ex, d'humiliation. Chacun peut refuser et boit à la place :
+  une carte n'impose rien à l'autre.
+- **Pas de `opposite` ni de `same`** : le couple peut être de même sexe. `{target}` avec `target: "any"`, accords en
+  `{p:…}` et `{t:…}`.

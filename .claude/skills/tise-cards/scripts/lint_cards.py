@@ -6,7 +6,8 @@ import unicodedata
 
 LIMITS = {"statement": 12, "truth": 16, "dare": 16, "ask": 20, "vote": 20, "point": 20, "ten": 14}
 SIPS = {"soft": range(1, 4), "hot": range(2, 6)}
-KINDS_BY_AUDIENCE = {"friends": {"statement", "truth", "dare", "ask", "vote", "point", "ten"}, "couple": {"ask", "point"}}
+KINDS_BY_AUDIENCE = {"friends": {"statement", "truth", "dare", "ask", "vote", "point", "ten"}, "couple": {"truth", "dare", "ask", "point"}}
+FRIENDS_ONLY = {"contact au-delà du bisou"}
 TARGETS = {"none", "any", "opposite", "same", "male", "female"}
 TOKEN = re.compile(r"\{(player|target|[ptx]:[^{}|]+\|[^{}|]+)\}")
 SEXTO = re.compile(r"\bsextos?\b|\bnudes?\b", re.I)
@@ -118,13 +119,16 @@ def style_issues(card):
     """Lists the charter violations a script can detect, with their severity."""
     issues = []
     text = card.get("text", "")
+    is_couple = card.get("audience") == "couple"
     for severity, label, pattern, scope in RULES:
+        if is_couple and label in FRIENDS_ONLY:
+            continue
         if scope_matches(scope, card) and re.search(pattern, text, re.I):
             issues.append((severity, label))
     if CRUDE.search(text):
         severity = "error" if "{target}" in text or " ici" in text or card.get("level") != "hot" else "warning"
         issues.append((severity, "mot cru"))
-    if card.get("kind") == "dare" and CONTACT.search(text) and (card.get("level") != "hot" or "{target}" not in text):
+    if card.get("kind") == "dare" and not is_couple and CONTACT.search(text) and (card.get("level") != "hot" or "{target}" not in text):
         issues.append(("error", "contact hors Hot ou sans {target}"))
     return issues
 
@@ -141,7 +145,7 @@ def quota_issues(cards):
     work = sum(1 for c in cards if WORK.search(c.get("text", "")))
     if work > max(1, len(cards) // 50):
         issues.append(f"{work} cartes sur le boulot, plafond {max(1, len(cards) // 50)}")
-    hot_dares = [c for c in hot if c.get("kind") == "dare"]
+    hot_dares = [c for c in hot if c.get("kind") == "dare" and c.get("audience", "friends") == "friends"]
     touching = sum(1 for c in hot_dares if CONTACT.search(c.get("text", "")))
     if touching > max(1, len(hot_dares) // 5):
         issues.append(f"{touching} Actions Hot avec un contact, plafond {max(1, len(hot_dares) // 5)}")
