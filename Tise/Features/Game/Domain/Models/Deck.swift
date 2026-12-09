@@ -9,26 +9,34 @@ nonisolated struct Draw: Hashable, Sendable {
     }
 }
 
-/// The cards of one party, dealt at random without repeats, warming up from soft to hot when both are in play.
+/// The cards of one party, dealt at random without repeating a card already seen, warming up from soft to hot when both are in play.
 nonisolated struct Deck: Sendable {
     private static let openingHotShare = 0.2
     private static let peakHotShare = 0.8
     private static let cardsToPeak = 40.0
 
     private let prompts: [Prompt]
+    private let ids: Set<Prompt.ID>
     private let isMixed: Bool
-    private var dealt: Set<Prompt.ID> = []
+    private var dealt: Set<Prompt.ID>
     private var dealtCount = 0
 
-    init(prompts: [Prompt], setup: GameSetup) {
+    init(prompts: [Prompt], setup: GameSetup, seen: Set<Prompt.ID> = []) {
         let levels = setup.level.levels
         self.prompts = prompts.filter {
             setup.game.kinds.contains($0.kind) && levels.contains($0.level) && $0.audience == setup.audience
         }
+        ids = Set(self.prompts.map(\.id))
+        dealt = seen.intersection(ids)
         isMixed = levels.count > 1
     }
 
-    /// The share of the deck dealt since the last reshuffle.
+    /// The cards seen across every deck: those of other decks in `seen`, and this deck's own as they stand now.
+    func seen(mergingInto seen: Set<Prompt.ID>) -> Set<Prompt.ID> {
+        seen.subtracting(ids).union(dealt)
+    }
+
+    /// The share of the deck seen since the last reshuffle, earlier parties included.
     var progress: Double {
         prompts.isEmpty ? 0 : Double(dealt.count) / Double(prompts.count)
     }

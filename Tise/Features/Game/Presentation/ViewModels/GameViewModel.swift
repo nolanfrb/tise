@@ -20,14 +20,17 @@ final class GameViewModel {
     private(set) var state: ViewState<Round> = .loading
 
     private let repository: PromptRepository
+    private let seenRepository: SeenPromptRepository
     private let roster: PlayerRoster
     private var deck: Deck?
+    private var seen: Set<Prompt.ID> = []
     private var turn = 0
     private var roundNumber = 0
 
-    init(setup: GameSetup, repository: PromptRepository, roster: PlayerRoster) {
+    init(setup: GameSetup, repository: PromptRepository, seenRepository: SeenPromptRepository, roster: PlayerRoster) {
         self.setup = setup
         self.repository = repository
+        self.seenRepository = seenRepository
         self.roster = roster
     }
 
@@ -38,7 +41,8 @@ final class GameViewModel {
     func load() async {
         guard deck == nil else { return }
         do {
-            deck = Deck(prompts: try await repository.prompts(), setup: setup)
+            seen = seenRepository.seen()
+            deck = Deck(prompts: try await repository.prompts(), setup: setup, seen: seen)
             turn = Int.random(in: 0..<max(roster.players.count, 1))
             startRound()
         } catch {
@@ -88,7 +92,15 @@ final class GameViewModel {
 
     private func deal(_ kinds: Set<PromptKind>, for player: Player?) -> Round.Stage {
         guard let draw = deck?.draw(kinds, for: player, among: roster.players) else { return .exhausted }
+        remember()
         return .card(draw)
+    }
+
+    /// Saves the cards seen so far, so the next party starts with the ones the table has not had yet.
+    private func remember() {
+        guard let deck else { return }
+        seen = deck.seen(mergingInto: seen)
+        seenRepository.save(seen)
     }
 
     private func publish(_ stage: Round.Stage) {
