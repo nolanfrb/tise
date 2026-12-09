@@ -3,7 +3,7 @@ import json
 import sys
 
 BANK = "Tise/Features/Game/Data/Resources/prompts.json"
-ORDER = ["id", "kind", "level", "audience", "score", "sips", "player", "target", "text"]
+ORDER = ["id", "kind", "level", "audience", "score", "sips", "player", "target", "text", "other"]
 
 
 def load(path):

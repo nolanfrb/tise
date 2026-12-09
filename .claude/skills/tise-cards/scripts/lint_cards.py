@@ -4,9 +4,10 @@ import re
 import sys
 import unicodedata
 
-LIMITS = {"statement": 12, "truth": 16, "dare": 16, "ask": 20, "vote": 20, "point": 20, "ten": 14}
+LIMITS = {"statement": 12, "truth": 16, "dare": 16, "ask": 20, "vote": 20, "point": 20, "ten": 14, "rather": 10}
+RATHER_PAIR_LIMIT = 16
 SIPS = {"soft": range(1, 4), "hot": range(2, 6)}
-KINDS_BY_AUDIENCE = {"friends": {"statement", "truth", "dare", "ask", "vote", "point", "ten"}, "couple": {"truth", "dare", "ask", "point"}}
+KINDS_BY_AUDIENCE = {"friends": {"statement", "truth", "dare", "ask", "vote", "point", "ten", "rather"}, "couple": {"truth", "dare", "ask", "point"}}
 FRIENDS_ONLY = {"contact au-delà du bisou"}
 TARGETS = {"none", "any", "opposite", "same", "male", "female"}
 TOKEN = re.compile(r"\{(player|target|[ptx]:[^{}|]+\|[^{}|]+)\}")
@@ -112,13 +113,37 @@ def kind_issues(kind, card, text, target):
             issues.append("score : 10, ou 2 à 6 en mode inverse")
         if not resolve(text)[:1].islower() or ending in ".!?…":
             issues.append("C'est un 10 : minuscule, sans ponctuation finale")
+    elif kind == "rather":
+        issues += rather_issues(card, text, target)
+    return issues
+
+
+def rather_issues(card, text, target):
+    """Lists the errors of a « Tu préfères » card: two plain choices, neither naming nor agreeing with a player."""
+    issues = []
+    other = card.get("other", "")
+    if not other:
+        return ["Tu préfères : champ other manquant"]
+    for choice in (text, other):
+        if not choice[:1].islower() or choice.rstrip()[-1:] in ".!?…":
+            issues.append("Tu préfères : chaque choix en minuscule, sans ponctuation finale")
+        if "{" in choice:
+            issues.append("Tu préfères : aucun jeton, toute la table répond")
+    if target != "none" or card.get("player") != "any":
+        issues.append("Tu préfères : player any, target none")
+    count = len(other.split())
+    if count > LIMITS["rather"] or count < 2:
+        issues.append(f"second choix : {count} mots, plafond {LIMITS['rather']}")
+    pair = len(text.split()) + count
+    if pair > RATHER_PAIR_LIMIT:
+        issues.append(f"les deux choix font {pair} mots, plafond {RATHER_PAIR_LIMIT}")
     return issues
 
 
 def style_issues(card):
     """Lists the charter violations a script can detect, with their severity."""
     issues = []
-    text = card.get("text", "")
+    text = " ".join(filter(None, (card.get("text", ""), card.get("other", ""))))
     is_couple = card.get("audience") == "couple"
     for severity, label, pattern, scope in RULES:
         if is_couple and label in FRIENDS_ONLY:
@@ -162,7 +187,7 @@ def lint(paths, show_warnings):
         for index, card in enumerate(cards):
             where = f"{path.split('/')[-1]}#{index} « {resolve(card.get('text', ''))[:70]} »"
             found = [("error", issue) for issue in schema_issues(card)] + style_issues(card)
-            key = normalized(card.get("text", ""))
+            key = normalized(" ".join(filter(None, (card.get("text", ""), card.get("other", "")))))
             if key in seen:
                 found.append(("error", f"doublon de {seen[key]}"))
             seen.setdefault(key, where)

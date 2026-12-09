@@ -12,10 +12,14 @@ struct PromptCard: View {
                 PromptLead(draw: draw)
                     .font(AppType.headline)
                     .foregroundStyle(AppColors.textSecondary)
-                Text(highlightedText)
-                    .font(AppType.prompt)
-                    .foregroundStyle(AppColors.textPrimary)
-                    .minimumScaleFactor(0.5)
+                if let alternative = draw.alternative {
+                    DilemmaChoices(first: draw.text.highlighted, second: alternative.highlighted)
+                } else {
+                    Text(draw.text.highlighted)
+                        .font(AppType.prompt)
+                        .foregroundStyle(AppColors.textPrimary)
+                        .minimumScaleFactor(0.5)
+                }
             }
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity)
@@ -27,9 +31,49 @@ struct PromptCard: View {
         .cardSurface()
         .accessibilityElement(children: .combine)
     }
+}
 
-    private var highlightedText: AttributedString {
-        draw.text.segments.reduce(into: AttributedString()) { result, segment in
+/// The two choices of a « Tu préfères » card, numbered as the table shows them with its fingers.
+private struct DilemmaChoices: View {
+    let first: AttributedString
+    let second: AttributedString
+
+    var body: some View {
+        VStack(spacing: 10) {
+            DilemmaChoice(number: 1, text: first)
+            Text("ou")
+                .font(AppType.headline)
+                .foregroundStyle(AppColors.textSecondary)
+            DilemmaChoice(number: 2, text: second)
+        }
+    }
+}
+
+/// One numbered choice of a « Tu préfères » card.
+private struct DilemmaChoice: View {
+    let number: Int
+    let text: AttributedString
+
+    @ScaledMetric(relativeTo: .caption) private var badgeSize: CGFloat = 28
+
+    var body: some View {
+        VStack(spacing: 6) {
+            Text(number, format: .number)
+                .font(AppType.tag)
+                .foregroundStyle(AppColors.background)
+                .frame(width: badgeSize, height: badgeSize)
+                .background(AppColors.rather, in: .circle)
+            Text(text)
+                .font(AppType.prompt)
+                .foregroundStyle(AppColors.textPrimary)
+                .minimumScaleFactor(0.5)
+        }
+    }
+}
+
+private extension RenderedPrompt {
+    var highlighted: AttributedString {
+        segments.reduce(into: AttributedString()) { result, segment in
             switch segment {
             case .text(let run):
                 result += AttributedString(run)
@@ -62,7 +106,17 @@ private struct PromptLead: View {
             Text("Tout le monde pointe")
         case .ten:
             Text("\(draw.player?.name ?? "") lit à voix haute : \(Prompt.tenLead(score: draw.prompt.score ?? 10))")
+        case .rather:
+            Text("\(draw.player?.name ?? "") lit à voix haute : \(Prompt.ratherLead)")
         }
+    }
+}
+
+#Preview("Card — tu préfères") {
+    if let draw = PromptPreviewData.draw(.rather) {
+        PromptCard(draw: draw)
+            .padding()
+            .appPreview()
     }
 }
 

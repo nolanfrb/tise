@@ -193,3 +193,30 @@ toujours l'autre.
   une carte n'impose rien à l'autre.
 - **Pas de `opposite` ni de `same`** : le couple peut être de même sexe. `{target}` avec `target: "any"`, accords en
   `{p:…}` et `{t:…}`.
+
+## 12. Tu préfères
+
+Toute la table répond à la même carte : le joueur indiqué lit les deux choix, chacun montre le sien avec ses
+doigts, et le camp le moins nombreux boit. Une carte marche quand la table se coupe en deux.
+
+- **Un vrai dilemme** : les deux choix se valent, et on hésite vraiment. Un choix que tout le monde prend (« un week-end
+  à Rome ou une semaine de grippe ») ne coupe rien.
+- **Du concret et du vécu** : le téléphone, l'ex, la famille, les potes, la soirée, le couple, le lit. Pas de fantaisie
+  sans conséquence (super-pouvoir, bras en spaghetti) : on doit pouvoir s'imaginer y être demain.
+- **Deux choix de même forme** : même construction, même longueur, 10 mots au plus chacun et 16 pour les deux.
+  « lire les derniers messages de ton ex » se met en face de « que ton ex lise les tiens », pas d'un paragraphe.
+- **Le miroir est la structure la plus sûre** : faire ou subir, savoir ou être su, envoyer ou recevoir, tromper ou
+  être trompé.
+- **Deux vrais coûts de même poids, sur deux valeurs différentes** : la vérité contre la paix, le couple contre la
+  liberté, la honte contre le secret. Deux morts, deux douleurs ou deux handicaps se valent mais ne font rien raconter.
+- **Ni piège ni punition** : un choix ne se lit pas comme un cadeau face à une corvée, aucun adjectif ne fait pencher
+  (« ingrate » contre « adorable »), et les deux choix ont la même échelle.
+- **Le terrain de Tise** : le téléphone, la honte, le regard des autres, l'ex, les potes, la soirée. En Hot, le désir et
+  l'aveu, pas le choc : être exposé (un nude parti à la mauvaise personne, être surpris), l'ex, le plan d'un soir, le
+  sexe contre la relation. Jamais la famille dans une carte Hot.
+- **Le format dit déjà « Tu préfères »** : la carte ne porte que les deux choix, sans « plutôt », sans mise en contexte.
+- **Personne n'est nommé** : toute la table répond, donc ni `{target}` ni accord en `{p:…}`. Une tournure qui marche
+  pour tout le monde : « être en couple avec quelqu'un qui… » plutôt qu'un accord.
+- Le reste de la charte vaut : franc sans euphémisme en Hot, aucun mot écrit, aucune métaphore, aucun thème au-delà de
+  15 % d'un lot.
+

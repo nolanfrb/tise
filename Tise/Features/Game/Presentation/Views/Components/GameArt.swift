@@ -18,6 +18,8 @@ struct GameArt: View {
             GlowSymbol(name: "quote.bubble.fill", colors: [Color(hex: 0xFFA26B), AppColors.blunt], size: size)
         case .ten:
             GlowSymbol(name: "10.circle.fill", colors: [Color(hex: 0xB9F8CF), AppColors.ten], size: size)
+        case .wouldRather:
+            GlowSymbol(name: "arrow.triangle.branch", colors: [Color(hex: 0xBAE6FD), AppColors.rather], size: size)
         }
     }
 }
@@ -28,6 +30,7 @@ struct GameArt: View {
         GameArt(game: .neverHaveIEver)
         GameArt(game: .blunt)
         GameArt(game: .ten)
+        GameArt(game: .wouldRather)
     }
     .appPreview()
 }

@@ -85,7 +85,7 @@ final class GameViewModel {
             publish(currentPlayer.map(Round.Stage.choice) ?? .exhausted)
         case .neverHaveIEver:
             publish(deal([.statement], for: nil))
-        case .blunt, .ten:
+        case .blunt, .ten, .wouldRather:
             publish(deal(setup.game.kinds, for: currentPlayer))
         }
     }

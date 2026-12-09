@@ -14,7 +14,9 @@ nonisolated enum PromptFixtures {
           {"id": "fx-ask", "kind": "ask", "level": "soft", "audience": "friends", "sips": 2, "player": "any", "target": "none",
            "text": "{player}, qui ici finit toujours par raconter la même anecdote ?"},
           {"id": "fx-ten", "kind": "ten", "level": "soft", "score": 10, "sips": 2, "player": "any", "target": "none",
-           "text": "{x:il|elle} répond à tes messages par des captures d'écran de ses notes"}
+           "text": "{x:il|elle} répond à tes messages par des captures d'écran de ses notes"},
+          {"id": "fx-rather", "kind": "rather", "level": "soft", "sips": 2, "player": "any", "target": "none",
+           "text": "lire les derniers messages de ton ex", "other": "que ton ex lise les tiens"}
         ]
         """.utf8
     )

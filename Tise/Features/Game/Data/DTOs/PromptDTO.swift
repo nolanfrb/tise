@@ -11,6 +11,7 @@ nonisolated struct PromptDTO: Decodable, Sendable {
     let player: String
     let target: String
     let text: String
+    let other: String?
 
     func toDomain() -> Prompt? {
         guard
@@ -18,9 +19,21 @@ nonisolated struct PromptDTO: Decodable, Sendable {
             let level = Level(rawValue: level),
             let audience = Audience(rawValue: audience ?? Audience.friends.rawValue),
             let player = Self.playerRule(player),
-            let target = Self.targetRule(target)
+            let target = Self.targetRule(target),
+            kind != .rather || other != nil
         else { return nil }
-        return Prompt(id: id, kind: kind, level: level, audience: audience, sips: sips, score: score, player: player, target: target, template: text)
+        return Prompt(
+            id: id,
+            kind: kind,
+            level: level,
+            audience: audience,
+            sips: sips,
+            score: score,
+            player: player,
+            target: target,
+            template: text,
+            alternative: other
+        )
     }
 
     private static func playerRule(_ raw: String) -> PlayerRule? {
