@@ -4,8 +4,10 @@ import SwiftUI
 struct GameScreen: View {
     @State private var viewModel: GameViewModel
 
-    init(setup: GameSetup, repository: PromptRepository, roster: PlayerRoster) {
-        _viewModel = State(initialValue: GameViewModel(setup: setup, repository: repository, roster: roster))
+    init(setup: GameSetup, repository: PromptRepository, seenRepository: SeenPromptRepository, roster: PlayerRoster) {
+        _viewModel = State(
+            initialValue: GameViewModel(setup: setup, repository: repository, seenRepository: seenRepository, roster: roster)
+        )
     }
 
     var body: some View {
@@ -61,6 +63,7 @@ struct GameScreen: View {
         GameScreen(
             setup: GameSetup(game: .truthOrDare, level: .mixed),
             repository: AppContainer.preview.promptRepository,
+            seenRepository: AppContainer.preview.seenPromptRepository,
             roster: PlayerRoster(repository: AppContainer.preview.playerRepository, players: PlayerPreviewData.players)
         )
     }
@@ -72,6 +75,7 @@ struct GameScreen: View {
         GameScreen(
             setup: GameSetup(game: .neverHaveIEver, level: .soft),
             repository: AppContainer.preview.promptRepository,
+            seenRepository: AppContainer.preview.seenPromptRepository,
             roster: PlayerRoster(repository: AppContainer.preview.playerRepository, players: PlayerPreviewData.players)
         )
     }
