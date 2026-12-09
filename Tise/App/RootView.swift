@@ -21,7 +21,12 @@ struct RootView: View {
                     LevelScreen(game: game)
                 }
                 .navigationDestination(for: GameSetup.self) { setup in
-                    GameScreen(setup: setup, repository: container.promptRepository, roster: roster)
+                    GameScreen(
+                        setup: setup,
+                        repository: container.promptRepository,
+                        seenRepository: container.seenPromptRepository,
+                        roster: roster
+                    )
                 }
         }
         .environment(roster)

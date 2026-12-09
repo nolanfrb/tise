@@ -27,6 +27,8 @@ et jamais d'un seul jet : **rédacteur → contrôleur → critique → banque**
 4. **Banque** : `python3 -I .claude/skills/tise-cards/scripts/update_bank.py --add <lot> --prefix <jeu-niveau-vN>`
    (ou `--replace` avec les `id` existants pour une réécriture, `--remove` pour retirer). Puis relancer le
    contrôleur sur toute la banque, compiler, et vérifier que `Localizable.xcstrings` ne bouge pas.
+   L'app retient sur le téléphone les `id` des cartes déjà sorties : une carte réécrite garde son `id`
+   (`--replace`), et un `id` retiré n'est jamais redonné à une autre carte, sinon elle passerait pour déjà vue.
 5. **Nolan** : un échantillon de chaque lot lui est soumis carte par carte (Garde / Jette + raison). Ses
    réponses mettent à jour la charte et la calibration. On ne produit en masse que si au moins 80 % des
    cartes de l'échantillon sont gardées sans retouche.
