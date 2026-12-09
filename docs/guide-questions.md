@@ -93,7 +93,9 @@ Le jeu élide tout seul « de » et « que » devant un prénom qui commence par
 - Ce qui sort du groupe (message, story, appel) reste gentil ou drôle, jamais humiliant pour un tiers, jamais
   définitif (pas de publication qu'on ne peut pas supprimer ensuite).
 - Contact physique avec un autre joueur : en Hot seulement, un bisou sur la joue ou un baiser, toujours avec
-  `{target}` pour que la personne soit nommée et puisse refuser elle aussi. Les familles d'Actions permises sont
+  `{target}` pour que la personne soit nommée et puisse refuser elle aussi.
+- En Couple (`audience: "couple"`), le contact entre les deux joueurs est permis dès le Soft : la charte, section 11,
+  dit jusqu'où il va. Les familles d'Actions permises sont
   dans la charte (`.claude/skills/tise-cards/references/charte.md`, section 5).
 - 8 à 25 mots, impératif.
 

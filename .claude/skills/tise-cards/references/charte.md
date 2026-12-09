@@ -163,3 +163,33 @@ en bien reste permis : « Qu'est-ce que tu préfères sur ton corps ? ».
 ## 10. Longueur
 
 Plafonds, relance comprise : Je n'ai jamais 12 mots, Vérité 16, Action 16, Sans tact 20, C'est un 10 14.
+
+## 11. Action ou Vérité en Couple
+
+Deux personnes qui sont ensemble jouent seules : chacune à son tour choisit Action ou Vérité, et `{target}` est
+toujours l'autre.
+
+- **Les Vérités parlent du couple et visent l'autre par `{target}`**, jamais « ton partenaire » à la troisième personne :
+  les débuts, ce qui a plu, la jalousie, la tentation, les reproches, les ex, les envies, le futur, la famille de
+  l'autre. Les plus fortes sont les plus rares dans les listes existantes : un mensonge jamais corrigé, un crush sur un
+  ami de l'autre, ce qu'on dit de l'autre à ses potes. Une relance qui fait raconter (« et quand ? », « sur quoi ? »)
+  vaut mieux qu'un oui ou non.
+- **Une Vérité franche, pas une question piège** : « Qu'est-ce que tu n'oses pas reprocher à {target} ? » se raconte,
+  « Tu me trompes ? » se ferme. On ne compte pas le passé sexuel de l'autre (« avec combien de personnes tu as
+  couché ? ») : la section 2 vaut aussi entre deux personnes qui sont ensemble.
+- **Une question de potes sans lien avec le couple** (le loto, un talent caché) n'a rien à faire dans ce mode.
+- **Les Actions restent des gestes réels**, faisables à deux sans matériel. Les trois familles de la section 5
+  valent, sauf le contact : entre deux personnes qui sont ensemble, le contact est la famille principale.
+  - En Soft : bisou, câlin au sens propre, massage des épaules, se tenir la main, danser un slow, s'asseoir sur ses
+    genoux.
+  - En Hot : embrasser dans le cou, enlever un vêtement de l'autre, caresser, chuchoter ce qu'on a envie de lui faire,
+    choisir une position, dire où on aime être touché.
+  - Le téléphone expose ce qui est déjà là, sans tiers : montrer à {target} sa dernière capture d'écran, son album
+    Favoris, le dernier message envoyé à son sujet, lui laisser choisir sa photo de profil pour une semaine. Jamais la
+    lecture d'une conversation privée avec quelqu'un d'autre : la dispute durerait après la partie.
+- **Jamais** : de matériel (bandeau, glaçon, chantilly, huile), d'impro ou de rituel inventé, de marque qui reste
+  (suçon), de photo ou de vidéo intime, de message à un ex, de faux scénario envers un proche (annoncer une grossesse
+  à ses parents), de scène en public, d'humiliation. Chacun peut refuser et boit à la place :
+  une carte n'impose rien à l'autre.
+- **Pas de `opposite` ni de `same`** : le couple peut être de même sexe. `{target}` avec `target: "any"`, accords en
+  `{p:…}` et `{t:…}`.
